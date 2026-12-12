@@ -68,7 +68,7 @@
       transition: border-color .2s, background .2s, transform .2s;
     }
     .social svg { width: 19px; height: 19px; fill: currentColor; }
-    .social:hover, .social:focus-visible { border-color: #3b8bff; background: rgba(0,99,229,0.22); transform: translateY(-2px); outline: none; }
+    .social:hover, .social:focus-visible, .social:active { border-color: var(--brand); background: var(--brand); color: var(--on-brand, #fff); transform: translateY(-2px); outline: none; box-shadow: 0 6px 18px color-mix(in srgb, var(--brand) 45%, transparent); }
     .label {
       margin: 20px 0 8px; text-align: center;
       font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: #9ca3af;
@@ -83,8 +83,11 @@
       color: #fff; text-decoration: none;
       transition: background .2s, border-color .2s, transform .2s;
     }
-    .link:hover, .link:focus-visible { background: rgba(255,255,255,0.11); border-color: rgba(59,139,255,0.6); transform: translateY(-1px); outline: none; }
-    .fav { width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .link:hover, .link:focus-visible, .link:active { background: color-mix(in srgb, var(--brand) 16%, rgba(255,255,255,0.06)); border-color: var(--brand); transform: translateY(-1px); outline: none; }
+    .link:hover .fav, .link:focus-visible .fav, .link:active .fav { background: var(--brand); }
+    .link:hover .fav svg, .link:focus-visible .fav svg, .link:active .fav svg { fill: var(--on-brand, #fff); }
+    .link:hover .arrow, .link:focus-visible .arrow { color: var(--brand-text, var(--brand)); }
+    .fav { transition: background .2s; width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .fav svg { width: 17px; height: 17px; fill: #fff; }
     .txt { flex: 1; min-width: 0; }
     .txt b { display: block; font-size: 14px; font-weight: 600; }
@@ -121,47 +124,74 @@
       linktree: '<path d="M13.51 5.85 17.3 2l2.18 2.24-3.95 3.77h5.56v3.1h-5.59l3.98 3.86-2.18 2.2-5.42-5.44-5.41 5.45-2.18-2.2 3.98-3.86H2.69v-3.1h5.56L4.31 4.24 6.48 2l3.79 3.85V.5h3.24v5.35zM10.27 15.86h3.24V23.5h-3.24v-7.64z"/>',
       book: '<path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v16h12V4H6zm2 3h8v2H8V7zm0 4h8v2H8v-2z"/>',
       medium: '<path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/>',
+      anvil: '<path d="M3 7h13c0 2.2 1.8 4 4 4h1v2h-3.2c-.9 1.3-2.3 2.2-3.8 2.6V17h2v3H6v-3h2v-1.4C5.1 15 3 12.3 3 9V7zm2 2c0 2.8 2.2 5 5 5h2c1.6 0 3-.8 3.8-2H14a5 5 0 0 1-4.9-4H5v1z"/>',
       web: '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8 8 0 0 1 18.9 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A8 8 0 0 1 5.08 16zM8.03 8H5.08a8 8 0 0 1 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96A14.1 14.1 0 0 1 10.09 16h3.82A14.1 14.1 0 0 1 12 19.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8 8 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38z"/>'
     };
 
+    // Brand colours used on hover / tap.
+    const BRANDS = {
+      linkedin: { c: '#0A66C2' },
+      credly:   { c: '#FF6B00' },
+      github:   { c: '#6e40c9' },
+      medium:   { c: '#ffffff', on: '#000000', text: '#ffffff' },
+      linktree: { c: '#43E55E', on: '#0b1a33' },
+      neorgon:  { c: '#0063e5', text: '#4d9bff' },
+      devschile:{ c: '#f2b705', on: '#0b1a33' },
+      anvil:    { c: '#e8590c' },
+    };
+
+    const CREDLY = 'https://www.credly.com/users/luciano-adonis.d4febbaf/badges/credly';
+    const LINKEDIN = 'https://www.linkedin.com/in/luciano-adonisv/';
+    const LINKTREE = 'https://linktr.ee/lucianoadonis';
+    const GITHUB = 'https://github.com/LucianoAdonis';
+    const MEDIUM = 'https://medium.com/@lucianoadonis';
+
     const SOCIALS = [
-      { name: 'LinkedIn', icon: 'linkedin', url: 'https://www.linkedin.com/in/luciano-adonisv/' },
-      { name: 'Credly',   icon: 'credly',   url: 'https://www.credly.com/badges/a8f63f5e-39bf-4ce8-9fa5-2327f3c294e3/public_url' },
-      { name: 'GitHub',   icon: 'github',   url: 'https://github.com/LucianoAdonis' },
-      { name: 'Medium',   icon: 'medium',   url: 'https://medium.com/@lucianoadonis' },
-      { name: 'Linktree', icon: 'linktree', url: '' },
+      { name: 'LinkedIn', icon: 'linkedin', url: LINKEDIN },
+      { name: 'Credly',   icon: 'credly',   url: CREDLY },
+      { name: 'Linktree', icon: 'linktree', url: LINKTREE },
+      { name: 'GitHub',   icon: 'github',   url: GITHUB },
+      { name: 'Medium',   icon: 'medium',   url: MEDIUM },
     ];
 
     const SECTIONS = [
+      { label: 'Highlights', links: [
+        { title: 'UI Anatomy', desc: 'Learn the names of UI components', icon: 'web', brand: 'neorgon', url: 'https://uianatomy.neorgon.com' },
+        { title: 'Anvil', desc: 'Desktop app to run and benchmark local LLMs', icon: 'anvil', brand: 'anvil', url: 'https://anvil.neorgon.com' },
+      ]},
       { label: 'Profiles', links: [
-        { title: 'LinkedIn',  desc: 'Experience and contact', icon: 'linkedin', url: 'https://www.linkedin.com/in/luciano-adonisv/' },
-        { title: 'Credly',    desc: 'Certifications: Claude, AWS, GCP, Kubernetes, GitLab', icon: 'credly', url: 'https://www.credly.com/badges/a8f63f5e-39bf-4ce8-9fa5-2327f3c294e3/public_url' },
-        { title: 'Linktree',  desc: 'Everything else in one place', icon: 'linktree', url: '' },
-        { title: 'GitHub',    desc: 'Code and open source', icon: 'github', url: 'https://github.com/LucianoAdonis' },
+        { title: 'LinkedIn', desc: 'Experience and contact', icon: 'linkedin', url: LINKEDIN },
+        { title: 'Credly',   desc: 'Certifications: Claude, AWS, GCP, Kubernetes, GitLab', icon: 'credly', url: CREDLY },
+        { title: 'Linktree', desc: 'Everything else in one place', icon: 'linktree', url: LINKTREE },
+        { title: 'GitHub',   desc: 'Code and open source', icon: 'github', url: GITHUB },
       ]},
       { label: 'Building', links: [
-        { title: 'Neorgon',    desc: 'Single-purpose tools, free and local', icon: 'web', url: 'https://neorgon.com' },
-        { title: 'Glassbox',   desc: 'Hands-on labs for the Claude Certified Architect exam', icon: 'web', url: 'https://glassbox.neorgon.com' },
-        { title: 'UI Anatomy', desc: 'Learn the names of UI components', icon: 'web', url: 'https://uianatomy.neorgon.com' },
+        { title: 'Neorgon',   desc: 'neorgon.com · single-purpose tools, free and local', icon: 'web', brand: 'neorgon', url: 'https://neorgon.com' },
+        { title: 'Neorgon 2', desc: 'neorgon.org · apps held to a written standard', icon: 'web', brand: 'neorgon', url: 'https://neorgon.org' },
       ]},
       { label: 'Writing', links: [
-        { title: 'Mini Books', desc: 'Communication, incidents, mentoring, AI at work', icon: 'book', url: 'https://minibooks.lucianoadonis.com' },
-        { title: 'El Log de devsChile', desc: 'AI, careers, shipping side projects (ES)', icon: 'book', url: 'https://log.devschile.cl/author/luciano/' },
-        { title: 'Medium', desc: 'Side projects, games and DevOps notes (ES)', icon: 'medium', url: 'https://medium.com/@lucianoadonis' },
+        // Hidden for now: { title: 'Mini Books', desc: 'Communication, incidents, mentoring, AI at work', icon: 'book', url: 'https://minibooks.lucianoadonis.com' },
+        { title: 'El Log de devsChile', desc: 'AI, careers, shipping side projects (ES)', icon: 'book', brand: 'devschile', url: 'https://log.devschile.cl/author/luciano/' },
+        { title: 'Medium', desc: 'Side projects, games and DevOps notes (ES)', icon: 'medium', url: MEDIUM },
       ]},
     ];
+
+    const brandStyle = (key) => {
+      const b = BRANDS[key] || BRANDS.neorgon;
+      return `style="--brand:${b.c};--on-brand:${b.on || '#fff'};--brand-text:${b.text || b.c}"`;
+    };
 
     const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ICONS.web}</svg>`;
     const ext = 'target="_blank" rel="noopener noreferrer"';
 
     document.getElementById('socials').innerHTML = SOCIALS.filter(s => s.url)
-      .map(s => `<a class="social" href="${s.url}" ${ext} aria-label="${s.name}" title="${s.name}">${svg(s.icon)}</a>`).join('');
+      .map(s => `<a class="social" href="${s.url}" ${ext} ${brandStyle(s.brand || s.icon)} aria-label="${s.name}" title="${s.name}">${svg(s.icon)}</a>`).join('');
 
     document.getElementById('sections').innerHTML = SECTIONS.map(sec => {
       const links = sec.links.filter(l => l.url);
       if (!links.length) return '';
       return `<div class="label">${sec.label}</div>` + links.map(l =>
-        `<a class="link" href="${l.url}" ${ext}><span class="fav">${svg(l.icon)}</span><span class="txt"><b>${l.title}</b><small>${l.desc}</small></span><span class="arrow" aria-hidden="true">→</span></a>`
+        `<a class="link" href="${l.url}" ${ext} ${brandStyle(l.brand || l.icon)}><span class="fav">${svg(l.icon)}</span><span class="txt"><b>${l.title}</b><small>${l.desc}</small></span><span class="arrow" aria-hidden="true">→</span></a>`
       ).join('');
     }).join('');
 
