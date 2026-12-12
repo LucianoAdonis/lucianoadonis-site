@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luciano Adonis</title>
+  <meta name="description" content="Luciano Adonis: links to my profiles, certifications and projects.">
+  <meta property="og:title" content="Luciano Adonis">
+  <meta property="og:description" content="Links to my profiles, certifications and projects.">
+  <meta property="og:image" content="https://lucianoadonis.com/avatar.jpg">
+  <meta property="og:url" content="https://lucianoadonis.com/">
+  <meta name="theme-color" content="#0b1a33">
+  <link rel="icon" href="avatar.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="avatar.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #fff;
+      background: #0b1a33;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Background image layer: blueprint, semi blurred */
+    .bg {
+      position: fixed; inset: 0; z-index: 0; overflow: hidden;
+    }
+    .bg::before {
+      content: ""; position: absolute; inset: -40px;
+      background: url("bg.jpg") center / cover no-repeat;
+      filter: blur(5px) brightness(0.62) saturate(1.1);
+    }
+    .page {
+      position: relative; z-index: 1;
+      min-height: 100vh; min-height: 100dvh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 40px 16px;
+    }
+    /* The card (square) */
+    .card {
+      width: 100%; max-width: 420px;
+      background: rgba(13, 13, 13, 0.72);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 20px;
+      padding: 36px 28px 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+    }
+    .profile { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 18px; text-align: center; }
+    .avatar {
+      width: 112px; height: 112px; border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.22);
+      object-fit: cover; display: block;
+      box-shadow: 0 0 0 6px rgba(0,99,229,0.18);
+    }
+    h1 { margin: 6px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+    .tagline { margin: 0; font-family: "Anonymous Pro", monospace; font-size: 14px; color: rgba(255,255,255,0.72); }
+    /* Social circles */
+    .socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+    .social {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #fff; text-decoration: none;
+      transition: border-color .2s, background .2s, transform .2s;
+    }
+    .social svg { width: 19px; height: 19px; fill: currentColor; }
+    .social:hover, .social:focus-visible { border-color: #3b8bff; background: rgba(0,99,229,0.22); transform: translateY(-2px); outline: none; }
+    .label {
+      margin: 20px 0 8px; text-align: center;
+      font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: #9ca3af;
+    }
+    /* Link buttons */
+    .link {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 16px; margin-bottom: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 12px;
+      color: #fff; text-decoration: none;
+      transition: background .2s, border-color .2s, transform .2s;
+    }
+    .link:hover, .link:focus-visible { background: rgba(255,255,255,0.11); border-color: rgba(59,139,255,0.6); transform: translateY(-1px); outline: none; }
+    .fav { width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .fav svg { width: 17px; height: 17px; fill: #fff; }
+    .txt { flex: 1; min-width: 0; }
+    .txt b { display: block; font-size: 14px; font-weight: 600; }
+    .txt small { display: block; margin-top: 2px; font-size: 12px; color: rgba(255,255,255,0.6); }
+    .arrow { color: rgba(255,255,255,0.35); font-size: 14px; }
+    footer { margin-top: 22px; text-align: center; font-size: 11px; color: rgba(255,255,255,0.6); }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <main class="page">
+    <div class="card">
+      <header class="profile">
+        <img class="avatar" src="avatar.jpg" alt="Luciano Adonis avatar" width="112" height="112">
+        <h1>Luciano Adonis</h1>
+        <p class="tagline">Builder &amp; Cloud Engineer · Santiago, Chile</p>
+      </header>
+
+      <nav class="socials" id="socials" aria-label="Social profiles"></nav>
+
+      <div id="sections"></div>
+
+      <footer>© <span id="y"></span> Luciano Adonis</footer>
+    </div>
+  </main>
+
+  <script>
+    // Edit links here. Entries with an empty url are hidden.
+    const ICONS = {
+      linkedin: '<path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>',
+      github: '<path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/>',
+      credly: '<path d="M12 1 3 6v6c0 5.25 3.84 10.16 9 11 5.16-.84 9-5.75 9-11V6l-9-5zm0 4.2a4.3 4.3 0 0 1 3.9 2.5l-1.8.9A2.3 2.3 0 0 0 12 7.2a2.6 2.6 0 0 0 0 5.2c.92 0 1.7-.5 2.1-1.4l1.8.9A4.3 4.3 0 0 1 12 14.4a4.6 4.6 0 0 1 0-9.2zM8 16.5h8v2H8z"/>',
+      linktree: '<path d="M13.51 5.85 17.3 2l2.18 2.24-3.95 3.77h5.56v3.1h-5.59l3.98 3.86-2.18 2.2-5.42-5.44-5.41 5.45-2.18-2.2 3.98-3.86H2.69v-3.1h5.56L4.31 4.24 6.48 2l3.79 3.85V.5h3.24v5.35zM10.27 15.86h3.24V23.5h-3.24v-7.64z"/>',
+      book: '<path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v16h12V4H6zm2 3h8v2H8V7zm0 4h8v2H8v-2z"/>',
+      medium: '<path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/>',
+      web: '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8 8 0 0 1 18.9 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A8 8 0 0 1 5.08 16zM8.03 8H5.08a8 8 0 0 1 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96A14.1 14.1 0 0 1 10.09 16h3.82A14.1 14.1 0 0 1 12 19.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8 8 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38z"/>'
+    };
+
+    const SOCIALS = [
+      { name: 'LinkedIn', icon: 'linkedin', url: 'https://www.linkedin.com/in/luciano-adonisv/' },
+      { name: 'Credly',   icon: 'credly',   url: 'https://www.credly.com/badges/a8f63f5e-39bf-4ce8-9fa5-2327f3c294e3/public_url' },
+      { name: 'GitHub',   icon: 'github',   url: 'https://github.com/LucianoAdonis' },
+      { name: 'Medium',   icon: 'medium',   url: 'https://medium.com/@lucianoadonis' },
+      { name: 'Linktree', icon: 'linktree', url: '' },
+    ];
+
+    const SECTIONS = [
+      { label: 'Profiles', links: [
+        { title: 'LinkedIn',  desc: 'Experience and contact', icon: 'linkedin', url: 'https://www.linkedin.com/in/luciano-adonisv/' },
+        { title: 'Credly',    desc: 'Certifications: Claude, AWS, GCP, Kubernetes, GitLab', icon: 'credly', url: 'https://www.credly.com/badges/a8f63f5e-39bf-4ce8-9fa5-2327f3c294e3/public_url' },
+        { title: 'Linktree',  desc: 'Everything else in one place', icon: 'linktree', url: '' },
+        { title: 'GitHub',    desc: 'Code and open source', icon: 'github', url: 'https://github.com/LucianoAdonis' },
+      ]},
+      { label: 'Building', links: [
+        { title: 'Neorgon',    desc: 'Single-purpose tools, free and local', icon: 'web', url: 'https://neorgon.com' },
+        { title: 'Glassbox',   desc: 'Hands-on labs for the Claude Certified Architect exam', icon: 'web', url: 'https://glassbox.neorgon.com' },
+        { title: 'UI Anatomy', desc: 'Learn the names of UI components', icon: 'web', url: 'https://uianatomy.neorgon.com' },
+      ]},
+      { label: 'Writing', links: [
+        { title: 'Mini Books', desc: 'Communication, incidents, mentoring, AI at work', icon: 'book', url: 'https://minibooks.lucianoadonis.com' },
+        { title: 'El Log de devsChile', desc: 'AI, careers, shipping side projects (ES)', icon: 'book', url: 'https://log.devschile.cl/author/luciano/' },
+        { title: 'Medium', desc: 'Side projects, games and DevOps notes (ES)', icon: 'medium', url: 'https://medium.com/@lucianoadonis' },
+      ]},
+    ];
+
+    const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ICONS.web}</svg>`;
+    const ext = 'target="_blank" rel="noopener noreferrer"';
+
+    document.getElementById('socials').innerHTML = SOCIALS.filter(s => s.url)
+      .map(s => `<a class="social" href="${s.url}" ${ext} aria-label="${s.name}" title="${s.name}">${svg(s.icon)}</a>`).join('');
+
+    document.getElementById('sections').innerHTML = SECTIONS.map(sec => {
+      const links = sec.links.filter(l => l.url);
+      if (!links.length) return '';
+      return `<div class="label">${sec.label}</div>` + links.map(l =>
+        `<a class="link" href="${l.url}" ${ext}><span class="fav">${svg(l.icon)}</span><span class="txt"><b>${l.title}</b><small>${l.desc}</small></span><span class="arrow" aria-hidden="true">→</span></a>`
+      ).join('');
+    }).join('');
+
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
