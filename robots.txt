@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lucianoadonis.com/sitemap.xml
